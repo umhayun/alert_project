@@ -215,26 +215,3 @@ npm run dev
 
 ---
 
-## 주요 의존성
-
-```json
-{
-  "dependencies": {
-    "next": "^15.x",
-    "prisma": "^7.4.0",
-    "@prisma/client": "^7.4.0",
-    "@prisma/adapter-better-sqlite3": "^7.4.0",
-    "better-sqlite3": "^9.x",
-    "axios": "^1.x",
-    "leaflet": "^1.9.4",
-    "react-leaflet": "^4.x"
-  },
-  "devDependencies": {
-    "@types/leaflet": "^1.9.x",
-    "@types/better-sqlite3": "^7.x",
-    "@types/react": "^18.x",
-    "@types/react-dom": "^18.x",
-    "typescript": "^5.x"
-  }
-}
-```"# alert_project" 
