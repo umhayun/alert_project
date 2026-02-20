@@ -1,0 +1,58 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/db/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+
+}
+
+//////////////////////////////////////////////////////
+// ALERT (부모 테이블)
+//////////////////////////////////////////////////////
+model Alert {
+  sn           Int      @id @default(autoincrement())
+  dataDate     DateTime?
+  districtName String?
+  moveName     String?
+  itemCode     String?
+  issueGbn     String?
+
+  // relations
+  issueInfos   IssueInfo[]
+  clearInfos   ClearInfo[]
+}
+
+//////////////////////////////////////////////////////
+// ISSUE_INFO
+//////////////////////////////////////////////////////
+model IssueInfo {
+  issueId   Int    @id @default(autoincrement())
+  sn        Int
+
+  issueDate DateTime?
+  issueTime String?
+  issueVal  String?
+
+  // relation
+  alert Alert @relation(fields: [sn], references: [sn], onDelete: Cascade)
+}
+
+//////////////////////////////////////////////////////
+// CLEAR_INFO
+//////////////////////////////////////////////////////
+model ClearInfo {
+  clearId   Int    @id @default(autoincrement())
+  sn        Int
+
+  clearDate DateTime?
+  clearTime String?
+  clearVal  String?
+
+  // relation
+  alert Alert @relation(fields: [sn], references: [sn], onDelete: Cascade)
+}
